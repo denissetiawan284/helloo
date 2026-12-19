@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jejak Kenangan — Editorial Scrapbook</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans, & Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F9F5EB;
+      background-image:
+        radial-gradient(rgba(92, 64, 51, 0.065) 1px, transparent 0),
+        radial-gradient(rgba(139, 94, 60, 0.045) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      color: #2C241E;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Animasi masuk halus */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Kartu Polaroid / Scrapbook */
+    .scrapbook-card {
+      background-color: #FFFDF8;
+      border: 1px solid #E6DCC8;
+      box-shadow:
+        0 10px 26px -12px rgba(44, 36, 30, 0.16),
+        0 2px 6px -2px rgba(92, 64, 51, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      position: relative;
+    }
+
+    .scrapbook-card:hover {
+      transform: rotate(0deg) translateY(-4px) scale(1.01) !important;
+      box-shadow:
+        0 20px 36px -14px rgba(44, 36, 30, 0.22),
+        0 6px 12px -4px rgba(92, 64, 51, 0.12);
+      z-index: 10;
+    }
+
+    /* Rotasi halus bergantian */
+    .tilt-1 { transform: rotate(-1.6deg); }
+    .tilt-2 { transform: rotate(1.4deg); }
+    .tilt-3 { transform: rotate(-1.1deg); }
+    .tilt-4 { transform: rotate(1.7deg); }
+
+    /* Efek selotip washi semi-transparan */
+    .washi-tape {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      width: 108px;
+      height: 26px;
+      border-radius: 2px;
+      background: linear-gradient(
+        135deg,
+        rgba(222, 198, 168, 0.72) 0%,
+        rgba(208, 179, 143, 0.62) 100%
+      );
+      border-left: 2px dashed rgba(139, 94, 60, 0.25);
+      border-right: 2px dashed rgba(139, 94, 60, 0.25);
+      box-shadow: 0 2px 5px rgba(44, 36, 30, 0.08);
+      backdrop-filter: blur(1px);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .washi-a {
+      transform: translateX(-50%) rotate(-2.5deg);
+      background: linear-gradient(
+        135deg,
+        rgba(225, 200, 172, 0.76) 0%,
+        rgba(212, 181, 146, 0.64) 100%
+      );
+    }
+
+    .washi-b {
+      transform: translateX(-50%) rotate(2.2deg);
+      background: linear-gradient(
+        135deg,
+        rgba(204, 212, 198, 0.72) 0%,
+        rgba(184, 196, 177, 0.6) 100%
+      );
+    }
+
+    .washi-c {
+      transform: translateX(-50%) rotate(-1.5deg);
+      background: linear-gradient(
+        135deg,
+        rgba(228, 204, 196, 0.74) 0%,
+        rgba(214, 183, 172, 0.62) 100%
+      );
+    }
+
+    .washi-d {
+      transform: translateX(-50%) rotate(2.8deg);
+      background: linear-gradient(
+        135deg,
+        rgba(232, 216, 182, 0.76) 0%,
+        rgba(217, 197, 158, 0.64) 100%
+      );
+    }
+
+    /* Overlay Pembuka Full-Screen */
+    #intro-overlay {
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #intro-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .washi-corner-left {
+      position: absolute;
+      top: -12px;
+      left: -24px;
+      width: 96px;
+      height: 24px;
+      border-radius: 2px;
+      transform: rotate(-32deg);
+      background: linear-gradient(
+        135deg,
+        rgba(225, 200, 172, 0.78) 0%,
+        rgba(212, 181, 146, 0.65) 100%
+      );
+      border-left: 2px dashed rgba(139, 94, 60, 0.25);
+      border-right: 2px dashed rgba(139, 94, 60, 0.25);
+      box-shadow: 0 2px 6px rgba(44, 36, 30, 0.1);
+      pointer-events: none;
+    }
+
+    .washi-corner-right {
+      position: absolute;
+      top: -12px;
+      right: -24px;
+      width: 96px;
+      height: 24px;
+      border-radius: 2px;
+      transform: rotate(32deg);
+      background: linear-gradient(
+        135deg,
+        rgba(204, 212, 198, 0.75) 0%,
+        rgba(184, 196, 177, 0.62) 100%
+      );
+      border-left: 2px dashed rgba(92, 110, 88, 0.25);
+      border-right: 2px dashed rgba(92, 110, 88, 0.25);
+      box-shadow: 0 2px 6px rgba(44, 36, 30, 0.1);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#E8D9C5] selection:text-[#2C241E]">
+
+  <!-- Layar Pembuka (Full-Screen Intro Overlay) -->
+  <div
+    id="intro-overlay"
+    class="fixed inset-0 z-50 flex items-center justify-center p-5 bg-[#F9F5EB]"
+    style="background-image: radial-gradient(rgba(92, 64, 51, 0.08) 1px, transparent 0), radial-gradient(rgba(139, 94, 60, 0.05) 1px, transparent 0); background-size: 24px 24px; background-position: 0 0, 12px 12px;"
+  >
+    <div class="relative w-full max-w-md bg-[#FFFDF8] border border-[#E6DCC8] rounded-sm px-8 py-12 sm:px-12 sm:py-14 text-center shadow-[0_24px_60px_-20px_rgba(44,36,30,0.22)]">
+      <!-- Selotip Washi di Kedua Sudut Atas -->
+      <span class="washi-corner-left"></span>
+      <span class="washi-corner-right"></span>
+
+      <p class="font-hand text-3xl text-[#8B5E3C] mb-2">Sebuah Catatan Kecil</p>
+      <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-[#2C241E] leading-tight mb-4">
+        Jejak Kenangan
+      </h1>
+      <p class="text-sm text-[#6E5443] leading-relaxed mb-9 max-w-xs mx-auto">
+        Kumpulan potret hangat, cerita sederhana, dan momen yang layak selalu disimpan.
+      </p>
+
+      <button
+        type="button"
+        onclick="enterGallery()"
+        class="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#5C4033] hover:bg-[#483127] active:scale-[0.98] text-[#F9F5EB] font-semibold text-base tracking-wide shadow-md hover:shadow-lg transition-all cursor-pointer"
+      >
+        <span>hello kengan nih</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg>
+      </button>
+
+      <p class="mt-8 text-[11px] uppercase tracking-[0.2em] text-[#9A806E]">
+        Editorial Scrapbook
+      </p>
+    </div>
+  </div>
+
+  <!-- Header Editorial -->
+  <header class="sticky top-0 z-30 bg-[#F9F5EB]/90 backdrop-blur-md border-b border-[#E5DAC6]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="text-center sm:text-left">
+        <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#2C241E] leading-tight">
+          Jejak Kenangan
+        </h1>
+        <p class="text-xs sm:text-sm text-[#6E5443] mt-0.5">
+          Kumpulan potret hangat, cerita sederhana, dan momen yang layak selalu disimpan.
+        </p>
+      </div>
+
+      <button
+        onclick="openModal('modal-memory')"
+        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#5C4033] hover:bg-[#483127] active:scale-[0.98] text-[#F9F5EB] text-sm font-semibold shadow-sm transition cursor-pointer shrink-0"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+        </svg>
+        <span>Tambah Kenangan</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Konten Utama: Galeri Langsung Terlihat -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <!-- Bar Info Jumlah Kenangan -->
+    <div class="flex items-center justify-between max-w-5xl mx-auto mb-10 pb-3 border-b border-[#E5DAC6]">
+      <p class="font-hand text-2xl text-[#8B5E3C]">Lembaran album kita...</p>
+      <span
+        id="memory-count-badge"
+        class="text-xs font-semibold uppercase tracking-widest text-[#6E5443] bg-[#F3EDE0] border border-[#E2D5BE] px-3 py-1 rounded-full"
+      >
+        4 Kenangan
+      </span>
+    </div>
+
+    <!-- Grid Galeri Scrapbook -->
+    <section id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-10 sm:gap-12 max-w-5xl mx-auto">
+      <!-- Kartu kenangan dirender melalui JavaScript -->
+    </section>
+
+    <!-- Empty State (jika semua kartu dihapus) -->
+    <div
+      id="empty-state"
+      class="hidden text-center py-16 px-6 max-w-md mx-auto bg-[#FFFDF8] border border-dashed border-[#D6C6AE] rounded-2xl shadow-sm"
+    >
+      <p class="font-hand text-3xl text-[#8B5E3C] mb-2">Halaman masih kosong</p>
+      <p class="text-sm text-[#6E5443] mb-6 leading-relaxed">
+        Belum ada potret yang tertempel di scrapbook ini. Tambahkan cerita pertamamu sekarang.
+      </p>
+      <button
+        onclick="openModal('modal-memory')"
+        class="px-5 py-2.5 rounded-full bg-[#5C4033] hover:bg-[#483127] text-[#F9F5EB] text-sm font-semibold transition cursor-pointer"
+      >
+        + Tambah Kenangan Pertama
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#E5DAC6] bg-[#F3EDE0]/60 py-7 px-4 text-center text-xs text-[#6E5443]">
+    <p class="font-hand text-2xl text-[#8B5E3C] mb-1">Disimpan hangat dalam lembaran waktu</p>
+    <p>
+      Semua kenangan yang kamu tambah atau hapus tersimpan otomatis di perangkat ini menggunakan
+      <code class="px-1.5 py-0.5 rounded bg-[#E7DCC9] text-[#2C241E]">localStorage</code>.
+    </p>
+  </footer>
+
+  <!-- Modal: Tambah Kenangan Baru -->
+  <div
+    id="modal-memory"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2C241E]/60 backdrop-blur-sm p-4"
+  >
+    <div class="w-full max-w-lg rounded-2xl bg-[#FFFDF8] border border-[#E2D5BE] text-[#2C241E] p-6 sm:p-7 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-5 pb-3 border-b border-[#EFE6D7]">
+        <div>
+          <p class="font-hand text-xl text-[#8B5E3C] leading-none">Lembar Baru</p>
+          <h2 class="font-display text-2xl font-bold">Tambah Kenangan</h2>
+        </div>
+        <button
+          onclick="closeModal('modal-memory')"
+          class="p-2 rounded-full text-[#6E5443] hover:bg-[#F3EDE0] transition cursor-pointer"
+          aria-label="Tutup modal"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-memory" onsubmit="handleAddMemory(event)" class="space-y-4">
+        <div>
+          <label for="mem-title" class="block text-xs font-semibold uppercase tracking-wider text-[#5C4033] mb-1.5">
+            Judul Kenangan
+          </label>
+          <input
+            type="text"
+            id="mem-title"
+            required
+            placeholder="Contoh: Senja di Tepi Danau"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#F9F5EB] border border-[#DFD2BC] text-sm text-[#2C241E] placeholder-[#9B8575] focus:outline-none focus:border-[#8B5E3C] transition"
+          />
+        </div>
+
+        <div>
+          <label for="mem-date" class="block text-xs font-semibold uppercase tracking-wider text-[#5C4033] mb-1.5">
+            Tanggal
+          </label>
+          <input
+            type="text"
+            id="mem-date"
+            required
+            placeholder="Contoh: 18 Agustus 2026"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#F9F5EB] border border-[#DFD2BC] text-sm text-[#2C241E] placeholder-[#9B8575] focus:outline-none focus:border-[#8B5E3C] transition"
+          />
+        </div>
+
+        <div>
+          <label for="mem-desc" class="block text-xs font-semibold uppercase tracking-wider text-[#5C4033] mb-1.5">
+            Cerita Singkat
+          </label>
+          <textarea
+            id="mem-desc"
+            rows="3"
+            required
+            placeholder="Tuliskan momen atau suasana yang ingin selalu diingat..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#F9F5EB] border border-[#DFD2BC] text-sm text-[#2C241E] placeholder-[#9B8575] focus:outline-none focus:border-[#8B5E3C] transition resize-none"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="mem-photo" class="block text-xs font-semibold uppercase tracking-wider text-[#5C4033] mb-1.5">
+            Unggah Foto (Opsional)
+          </label>
+          <input
+            type="file"
+            id="mem-photo"
+            accept="image/*"
+            onchange="previewUpload(event)"
+            class="w-full text-xs text-[#6E5443] bg-[#F9F5EB] border border-[#DFD2BC] rounded-xl p-1.5 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#E9DECC] file:text-[#2C241E] hover:file:bg-[#DFD0B9] file:cursor-pointer cursor-pointer"
+          />
+          <!-- Area Preview Gambar -->
+          <div id="upload-preview-wrap" class="hidden mt-3 relative rounded-xl overflow-hidden border border-[#DFD2BC] bg-[#F3EDE0]">
+            <img id="upload-preview-img" src="" alt="Preview foto yang diunggah" class="w-full max-h-48 object-cover" />
+            <button
+              type="button"
+              onclick="clearUploadPreview()"
+              class="absolute top-2 right-2 bg-[#2C241E]/80 hover:bg-[#2C241E] text-[#F9F5EB] text-[11px] font-medium px-2.5 py-1 rounded-full transition cursor-pointer"
+            >
+              Hapus Foto
+            </button>
+          </div>
+          <p class="text-[11px] text-[#836B5A] mt-1.5">
+            Jika tidak mengunggah foto, ilustrasi bernuansa scrapbook akan dibuat otomatis.
+          </p>
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-3 border-t border-[#EFE6D7]">
+          <button
+            type="button"
+            onclick="closeModal('modal-memory')"
+            class="px-4 py-2 rounded-xl text-sm font-medium border border-[#D8C8B0] text-[#5C4033] hover:bg-[#F3EDE0] transition cursor-pointer"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2 rounded-xl text-sm font-semibold bg-[#5C4033] hover:bg-[#483127] text-[#F9F5EB] transition shadow-sm cursor-pointer"
+          >
+            Simpan Kenangan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Lightbox Foto Penuh -->
+  <div
+    id="modal-lightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1D1713]/90 backdrop-blur-md p-4"
+  >
+    <button
+      onclick="closeLightbox()"
+      class="absolute top-4 right-4 sm:top-6 sm:right-6 bg-white/10 hover:bg-white/20 text-[#F9F5EB] p-2.5 rounded-full transition cursor-pointer"
+      aria-label="Tutup tampilan penuh"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <div class="max-w-4xl w-full flex flex-col items-center">
+      <div class="bg-[#FFFDF8] p-3 pb-5 rounded-sm shadow-2xl max-w-full border border-[#E5DAC6]">
+        <img
+          id="lightbox-img"
+          src=""
+          alt=""
+          class="max-h-[66vh] w-auto rounded-[2px] object-contain mx-auto"
+        />
+        <div class="text-center mt-4 px-3 max-w-2xl mx-auto">
+          <p id="lightbox-date" class="font-hand text-2xl text-[#8B5E3C] leading-none mb-1"></p>
+          <h3 id="lightbox-title" class="font-display text-2xl sm:text-3xl font-bold text-[#2C241E] mb-1.5"></h3>
+          <p id="lightbox-desc" class="text-sm text-[#5C4033] leading-relaxed"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Konfirmasi Hapus (Pengganti confirm() bawaan) -->
+  <div
+    id="modal-confirm-delete"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2C241E]/60 backdrop-blur-sm p-4"
+  >
+    <div class="w-full max-w-sm rounded-2xl bg-[#FFFDF8] border border-[#E2D5BE] p-6 shadow-2xl text-center">
+      <p class="font-hand text-2xl text-[#8B5E3C] mb-1">Yakin ingin menghapus?</p>
+      <h3 id="delete-target-title" class="font-display text-xl font-bold text-[#2C241E] mb-2"></h3>
+      <p class="text-xs sm:text-sm text-[#6E5443] mb-6 leading-relaxed">
+        Kenangan ini akan dihapus dari lembar scrapbook dan tidak dapat dikembalikan.
+      </p>
+      <div class="flex items-center justify-center gap-2.5">
+        <button
+          type="button"
+          onclick="cancelDelete()"
+          class="px-4 py-2 rounded-xl text-sm font-medium border border-[#D8C8B0] text-[#5C4033] hover:bg-[#F3EDE0] transition cursor-pointer"
+        >
+          Batal
+        </button>
+        <button
+          type="button"
+          onclick="confirmDelete()"
+          class="px-4 py-2 rounded-xl text-sm font-semibold bg-[#8B3A2B] hover:bg-[#702D21] text-[#F9F5EB] transition cursor-pointer"
+        >
+          Ya, Hapus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div
+    id="toast"
+    class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300"
+  >
+    <div
+      id="toast-inner"
+      class="px-4 py-3 rounded-xl shadow-xl text-sm font-medium bg-[#5C4033] text-[#F9F5EB] border border-[#8B5E3C]"
+    >
+      <span id="toast-msg">Berhasil!</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // STATE, DATA AWAL & PENYIMPANAN LOCALSTORAGE
+    // =========================================================
+    const STORAGE_KEY = 'jejak_kenangan_editorial_v1';
+    let pendingPhotoDataUrl = null;
+    let pendingDeleteId = null;
+
+    function makeArtSvg(bg1, bg2, accent, label) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg1}"/>
+              <stop offset="100%" stop-color="${bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="600" fill="url(#g)"/>
+          <circle cx="620" cy="145" r="95" fill="${accent}" opacity="0.55"/>
+          <path d="M0 440 Q210 340 420 430 T800 410 L800 600 L0 600 Z" fill="#5C4033" opacity="0.16"/>
+          <path d="M0 495 Q280 420 560 505 T800 480 L800 600 L0 600 Z" fill="#2C241E" opacity="0.22"/>
+          <text x="400" y="305" text-anchor="middle" font-family="Georgia, serif" font-size="38" letter-spacing="8" fill="#2C241E" opacity="0.55">${label}</text>
+        </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    const FALLBACK_IMG = makeArtSvg('#E8D8C6', '#C2A382', '#FFF8EE', 'KENANGAN');
+
+    const DEFAULT_MEMORIES = [
+      {
+        id: 'm-1',
+        title: 'Sore Hangat di Sudut Kafe',
+        date: '14 Maret 2026',
+        description:
+          'Dua cangkir kopi yang mulai dingin karena kita terlalu asyik bercerita tentang hal-hal kecil yang tidak pernah selesai.',
+        image:
+          'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 'm-2',
+        title: 'Senja Pertama di Tepi Pantai',
+        date: '22 April 2026',
+        description:
+          'Langit berubah keemasan dengan cepat. Angin sore dan suara ombak membuat semuanya terasa jauh lebih tenang.',
+        image:
+          'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 'm-3',
+        title: 'Catatan di Halaman Tengah',
+        date: '09 Mei 2026',
+        description:
+          'Menulis ulang rencana sederhana sambil mendengarkan hujan turun pelan di balik jendela kaca.',
+        image:
+          'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 'm-4',
+        title: 'Perjalanan Tanpa Peta',
+        date: '02 Juni 2026',
+        description:
+          'Berangkat pagi-pagi hanya mengikuti jalan kecil di antara pepohonan hijau dan berhenti di mana saja yang terasa nyaman.',
+        image:
+          'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80',
+      },
+    ];
+
+    function loadMemories() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [...DEFAULT_MEMORIES];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...DEFAULT_MEMORIES];
+      } catch (err) {
+        return [...DEFAULT_MEMORIES];
+      }
+    }
+
+    function saveMemories() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(memories));
+      } catch (err) {
+        showToast('Penyimpanan penuh. Coba gunakan foto berukuran lebih kecil.');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    let memories = loadMemories();
+
+    // =========================================================
+    // RENDER GALERI SCRAPBOOK
+    // =========================================================
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      const emptyState = document.getElementById('empty-state');
+      const badge = document.getElementById('memory-count-badge');
+
+      if (badge) {
+        badge.textContent = `${memories.length} Kenangan`;
+      }
+
+      if (!grid || !emptyState) return;
+
+      if (memories.length === 0) {
+        grid.innerHTML = '';
+        grid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      grid.classList.remove('hidden');
+      emptyState.classList.add('hidden');
+
+      const tilts = ['tilt-1', 'tilt-2', 'tilt-3', 'tilt-4'];
+      const washis = ['washi-a', 'washi-b', 'washi-c', 'washi-d'];
+
+      grid.innerHTML = memories
+        .map((mem, idx) => {
+          const tilt = tilts[idx % tilts.length];
+          const washi = washis[idx % washis.length];
+          const safeId = escapeHtml(mem.id);
+          const safeTitle = escapeHtml(mem.title);
+          const safeDate = escapeHtml(mem.date);
+          const safeDesc = escapeHtml(mem.description);
+          const safeImg = escapeHtml(mem.image || FALLBACK_IMG);
+
+          return `
+            <article class="scrapbook-card ${tilt} rounded-sm p-3.5 pb-6 animate-fade-up" style="animation-delay: ${Math.min(idx * 70, 350)}ms">
+              <span class="washi-tape ${washi}"></span>
+
+              <!-- Foto -->
+              <div
+                onclick="openLightbox('${safeId}')"
+                class="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-[#EFE6D7] cursor-zoom-in group"
+              >
+                <img
+                  src="${safeImg}"
+                  alt="${safeTitle}"
+                  loading="lazy"
+                  onerror="this.onerror=null; this.src='${FALLBACK_IMG}';"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); requestDelete('${safeId}');"
+                  class="absolute top-2.5 right-2.5 opacity-0 group-hover:opacity-100 focus:opacity-100 bg-[#2C241E]/75 hover:bg-[#8B3A2B] text-[#F9F5EB] p-2 rounded-full transition cursor-pointer"
+                  title="Hapus kenangan"
+                  aria-label="Hapus kenangan"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Teks -->
+              <div class="pt-4 px-1">
+                <p class="font-hand text-2xl text-[#8B5E3C] leading-none mb-1">${safeDate}</p>
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-[#2C241E] leading-snug mb-2">
+                  ${safeTitle}
+                </h2>
+                <p class="text-sm text-[#5C4033] leading-relaxed">
+                  ${safeDesc}
+                </p>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================
+    // OVERLAY PEMBUKA (INTRO)
+    // =========================================================
+    function enterGallery() {
+      const overlay = document.getElementById('intro-overlay');
+      if (!overlay) return;
+      overlay.classList.add('is-hidden');
+      document.body.style.overflow = '';
+    }
+
+    // =========================================================
+    // MODAL TAMBAH KENANGAN & PREVIEW UPLOAD
+    // =========================================================
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('flex');
+      el.classList.add('hidden');
+    }
+
+    function previewUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) {
+        clearUploadPreview();
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        pendingPhotoDataUrl = e.target.result;
+        document.getElementById('upload-preview-img').src = pendingPhotoDataUrl;
+        document.getElementById('upload-preview-wrap').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearUploadPreview() {
+      pendingPhotoDataUrl = null;
+      document.getElementById('mem-photo').value = '';
+      document.getElementById('upload-preview-img').src = '';
+      document.getElementById('upload-preview-wrap').classList.add('hidden');
+    }
+
+    function handleAddMemory(event) {
+      event.preventDefault();
+      const title = document.getElementById('mem-title').value.trim();
+      const date = document.getElementById('mem-date').value.trim();
+      const description = document.getElementById('mem-desc').value.trim();
+
+      if (!title || !date || !description) return;
+
+      const palettes = [
+        ['#E8D8C6', '#C2A382', '#FFF8EE', 'CERITA BARU'],
+        ['#DCE0D6', '#A8B39D', '#F7FAF5', 'HARI TENANG'],
+        ['#E6CFC5', '#B99586', '#FFF5F0', 'MOMEN HANGAT'],
+      ];
+      const p = palettes[memories.length % palettes.length];
+      const imgSrc = pendingPhotoDataUrl || makeArtSvg(p[0], p[1], p[2], p[3]);
+
+      memories.unshift({
+        id: 'm-' + Date.now(),
+        title,
+        date,
+        description,
+        image: imgSrc,
+      });
+
+      saveMemories();
+      document.getElementById('form-memory').reset();
+      clearUploadPreview();
+      closeModal('modal-memory');
+      renderGallery();
+      showToast('Kenangan baru berhasil ditambahkan!');
+    }
+
+    // =========================================================
+    // HAPUS KENANGAN DENGAN KONFIRMASI KUSTOM
+    // =========================================================
+    function requestDelete(id) {
+      const target = memories.find((m) => m.id === id);
+      if (!target) return;
+      pendingDeleteId = id;
+      document.getElementById('delete-target-title').textContent = `"${target.title}"`;
+      openModal('modal-confirm-delete');
+    }
+
+    function cancelDelete() {
+      pendingDeleteId = null;
+      closeModal('modal-confirm-delete');
+    }
+
+    function confirmDelete() {
+      if (!pendingDeleteId) return;
+      memories = memories.filter((m) => m.id !== pendingDeleteId);
+      pendingDeleteId = null;
+      saveMemories();
+      closeModal('modal-confirm-delete');
+      renderGallery();
+      showToast('Kenangan berhasil dihapus.');
+    }
+
+    // =========================================================
+    // LIGHTBOX FOTO PENUH
+    // =========================================================
+    function openLightbox(id) {
+      const mem = memories.find((m) => m.id === id);
+      if (!mem) return;
+
+      const img = document.getElementById('lightbox-img');
+      img.onerror = function () {
+        this.onerror = null;
+        this.src = FALLBACK_IMG;
+      };
+      img.src = mem.image;
+      img.alt = mem.title;
+
+      document.getElementById('lightbox-date').textContent = mem.date;
+      document.getElementById('lightbox-title').textContent = mem.title;
+      document.getElementById('lightbox-desc').textContent = mem.description;
+
+      openModal('modal-lightbox');
+    }
+
+    function closeLightbox() {
+      closeModal('modal-lightbox');
+    }
+
+    // =========================================================
+    // TOAST NOTIFIKASI
+    // =========================================================
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2600);
+    }
+
+    // Tutup modal saat klik area luar atau tekan tombol Escape
+    document.getElementById('modal-memory').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-memory') closeModal('modal-memory');
+    });
+    document.getElementById('modal-lightbox').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-lightbox') closeLightbox();
+    });
+    document.getElementById('modal-confirm-delete').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-confirm-delete') cancelDelete();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal('modal-memory');
+        closeLightbox();
+        cancelDelete();
+      }
+    });
+
+    // Jalankan saat halaman siap
+    window.onload = function () {
+      document.body.style.overflow = 'hidden';
+      renderGallery();
+    };
+  </script>
+</body>
+</html>
